@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-alabaster: #faf8f5;
+    --bg-parchment: #f3efe8;
+    --text-obsidian: #1c1917;
+    --accent-gold: #c5a059;
+    --accent-gold-light: #dfc58d;
+    --bg-emerald-deep: #0e1f1a;
+  }
+
+  html {
+    scroll-behavior: auto;
+    background-color: #faf8f5;
+    color: #1c1917;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #faf8f5;
+    color: #1c1917;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Subtle fine-paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(28, 25, 23, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Shimmering gold-foil hover sheen for showcase cards */
+.foil-sheen-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-sheen-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(223, 197, 141, 0.06) 38%,
+    rgba(223, 197, 141, 0.22) 50%,
+    rgba(223, 197, 141, 0.06) 62%,
+    transparent 80%
+  );
+  transform: translateX(-130%) skewX(-12deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.foil-sheen-card:hover::after {
+  transform: translateX(130%) skewX(-12deg);
+}
+
+/* Gold gradient text utility */
+.text-gold-foil {
+  background: linear-gradient(135deg, #b58d42 0%, #dfc58d 45%, #c5a059 75%, #9e7b3b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3efe8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc5b4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .foil-sheen-card::after {
+    display: none;
+  }
+}
