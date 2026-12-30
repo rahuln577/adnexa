@@ -98,7 +98,7 @@ export const ShowcaseSection: React.FC = () => {
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(tab.id)}
                     className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.16em] ${
-                      isActive ? 'text-obsidian' : 'text-alabaster/75 hover:text-alabaster'
+                      isActive ? 'text-white' : 'text-alabaster/75 hover:text-alabaster'
                     }`}
                   >
                     {isActive && (
@@ -109,14 +109,14 @@ export const ShowcaseSection: React.FC = () => {
                             ? { duration: 0.01 }
                             : { type: 'spring', stiffness: 360, damping: 32 }
                         }
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E6C96E] via-[#C9A227] to-[#D6B140]"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1D4ED8]"
                       />
                     )}
                     <span className="relative z-10 flex items-center gap-2">
                       {tab.label}
                       <span
                         className={`text-[10px] ${
-                          isActive ? 'text-obsidian/70' : 'text-champagne-light/60'
+                          isActive ? 'text-white/80' : 'text-champagne-light/70'
                         }`}
                       >
                         {tab.count}
@@ -176,7 +176,7 @@ export const ShowcaseSection: React.FC = () => {
                       }}
                       aria-label={`${t.showcase.quickPeekTitle} ${copy.title}`}
                       title={t.showcase.quickPeekTitle}
-                      className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster/85 backdrop-blur-md transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-obsidian"
+                      className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster/85 backdrop-blur-md transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-white"
                     >
                       <Eye className="h-4 w-4" />
                     </button>
@@ -212,7 +212,7 @@ export const ShowcaseSection: React.FC = () => {
                         href={demo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E6C96E] via-[#C9A227] to-[#D6B140] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition-all duration-300 hover:shadow-gold-glow hover:brightness-105"
+                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:shadow-gold-glow hover:brightness-110"
                       >
                         <span>{t.showcase.livePreview}</span>
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -265,7 +265,7 @@ export const ShowcaseSection: React.FC = () => {
                       onClick={() => setPreviewDevice('mobile')}
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.12em] transition-colors ${
                         previewDevice === 'mobile'
-                          ? 'bg-champagne text-obsidian font-medium'
+                          ? 'bg-champagne text-white font-medium'
                           : 'text-alabaster/70 hover:text-alabaster'
                       }`}
                     >
@@ -277,7 +277,7 @@ export const ShowcaseSection: React.FC = () => {
                       onClick={() => setPreviewDevice('desktop')}
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.12em] transition-colors ${
                         previewDevice === 'desktop'
-                          ? 'bg-champagne text-obsidian font-medium'
+                          ? 'bg-champagne text-white font-medium'
                           : 'text-alabaster/70 hover:text-alabaster'
                       }`}
                     >
@@ -290,7 +290,7 @@ export const ShowcaseSection: React.FC = () => {
                     href={previewDemo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-champagne px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-obsidian hover:bg-champagne-light"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-champagne px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-champagne-light hover:text-obsidian"
                   >
                     <span>{t.showcase.openNewTab}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

@@ -119,7 +119,7 @@ export const Navbar: React.FC = () => {
               as="a"
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-obsidian bg-obsidian px-4 lg:px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-alabaster transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-obsidian"
+              className="inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-obsidian bg-obsidian px-4 lg:px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-alabaster transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-white"
             >
               <span>{t.nav.bookNow}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

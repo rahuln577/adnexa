@@ -131,7 +131,7 @@ export const ContactSection: React.FC = () => {
                       href={buildWhatsAppHref(founder.whatsappNumber, displayName)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 min-w-[124px] items-center justify-center gap-2 rounded-full bg-emerald-deep px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-alabaster transition-all hover:bg-champagne hover:text-obsidian"
+                      className="inline-flex flex-1 min-w-[124px] items-center justify-center gap-2 rounded-full bg-emerald-deep px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-alabaster transition-all hover:bg-champagne hover:text-white"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>{t.contact.whatsapp}</span>

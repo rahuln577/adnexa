@@ -43,7 +43,7 @@ export const ServicesSection: React.FC = () => {
                     <span className="text-[11px] uppercase tracking-[0.2em] text-champagne-dark font-medium">
                       {copy.eyebrow}
                     </span>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-champagne/35 bg-parchment text-champagne-dark transition-colors duration-300 group-hover:bg-champagne group-hover:text-obsidian">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-champagne/35 bg-parchment text-champagne-dark transition-colors duration-300 group-hover:bg-champagne group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </span>
                   </div>

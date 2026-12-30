@@ -11,10 +11,10 @@ export default {
         charcoal: '#1E293B',
         muted: '#5B6577',
         champagne: {
-          DEFAULT: '#C9A227',
-          light: '#E6C96E',
-          dark: '#9A7812',
-          muted: '#B89430',
+          DEFAULT: '#2563EB',
+          light: '#60A5FA',
+          dark: '#1D4ED8',
+          muted: '#3B82F6',
         },
         emerald: {
           deep: '#0B132B',
@@ -37,7 +37,7 @@ export default {
       boxShadow: {
         editorial: '0 24px 64px -20px rgba(11, 19, 43, 0.09)',
         'editorial-lg': '0 32px 80px -24px rgba(11, 19, 43, 0.16)',
-        'gold-glow': '0 12px 40px -10px rgba(201, 162, 39, 0.42)',
+        'gold-glow': '0 12px 40px -10px rgba(37, 99, 235, 0.38)',
       },
     },
   },

@@ -256,7 +256,7 @@ export const WaxSealPreloader: React.FC<WaxSealPreloaderProps> = ({ onComplete }
             exit={{ scale: 1.15, opacity: 0 }}
             transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
           >
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#E6C96E] via-[#C9A227] to-[#8F6E10] shadow-gold-glow">
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#60A5FA] via-[#2563EB] to-[#1E3A8A] shadow-gold-glow">
               <div className="absolute inset-1.5 rounded-full border border-[#FAF8F5]/45" />
               <div className="absolute inset-3 rounded-full border border-dashed border-[#FAF8F5]/30" />
               <span className="font-serif text-2xl tracking-[0.18em] text-[#FAF8F5] pl-[0.18em]">

@@ -151,7 +151,7 @@ export const Hero: React.FC = () => {
             as="a"
             href="#showcase"
             onClick={(e) => scrollTo(e, '#showcase')}
-            className="group inline-flex items-center gap-3 rounded-full bg-obsidian px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-alabaster shadow-editorial transition-all duration-300 hover:bg-champagne hover:text-obsidian hover:shadow-gold-glow"
+            className="group inline-flex items-center gap-3 rounded-full bg-obsidian px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-alabaster shadow-editorial transition-all duration-300 hover:bg-champagne hover:text-white hover:shadow-gold-glow"
           >
             <span>{t.hero.primaryCta}</span>
             <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
