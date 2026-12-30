@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { scrollToSection } from '../utils/scroll';
 import { EDITORIAL_EASE, MagneticButton, SplitTextReveal } from './MotionPrimitives';
 
 export const Hero: React.FC = () => {
@@ -19,8 +20,7 @@ export const Hero: React.FC = () => {
 
   const scrollTo = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
-    const el = document.querySelector(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection(id);
   };
 
   return (

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { LanguageProvider } from './context/LanguageContext';
+import { setLenisInstance } from './utils/scroll';
 import { WaxSealPreloader } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -20,6 +21,7 @@ export const App: React.FC = () => {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    setLenisInstance(lenis);
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -31,6 +33,7 @@ export const App: React.FC = () => {
 
     return () => {
       cancelAnimationFrame(rafId);
+      setLenisInstance(null);
       lenis.destroy();
     };
   }, []);

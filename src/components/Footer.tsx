@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
+import { scrollToSection } from '../utils/scroll';
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
@@ -15,8 +16,7 @@ export const Footer: React.FC = () => {
 
   const scrollTo = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection(href);
   };
 
   return (

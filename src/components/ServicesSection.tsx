@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, Sparkles, PartyPopper, QrCode } from 'lucide-react';
 import { services } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
+import { scrollToSection } from '../utils/scroll';
 import { Reveal } from './MotionPrimitives';
 
 const serviceIcons = [Sparkles, PartyPopper, QrCode];
@@ -72,6 +73,10 @@ export const ServicesSection: React.FC = () => {
                     </span>
                     <a
                       href="#contact"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection('#contact');
+                      }}
                       className="shrink-0 font-medium uppercase tracking-[0.16em] text-obsidian underline decoration-champagne underline-offset-4 transition-colors hover:text-champagne-dark"
                     >
                       {t.services.bookNow}

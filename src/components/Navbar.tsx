@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
+import { scrollToSection } from '../utils/scroll';
 import { EDITORIAL_EASE, MagneticButton } from './MotionPrimitives';
 
 export const Navbar: React.FC = () => {
@@ -28,10 +29,12 @@ export const Navbar: React.FC = () => {
 
   const handleNavClick = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
+    const wasMobileOpen = mobileOpen;
     setMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (wasMobileOpen) {
+      window.setTimeout(() => scrollToSection(href), 50);
+    } else {
+      scrollToSection(href);
     }
   };
 
