@@ -109,7 +109,7 @@ export const ShowcaseSection: React.FC = () => {
                             ? { duration: 0.01 }
                             : { type: 'spring', stiffness: 360, damping: 32 }
                         }
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#DFC58D] via-[#C5A059] to-[#D4B26E]"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E6C96E] via-[#C9A227] to-[#D6B140]"
                       />
                     )}
                     <span className="relative z-10 flex items-center gap-2">
@@ -212,7 +212,7 @@ export const ShowcaseSection: React.FC = () => {
                         href={demo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC58D] via-[#C5A059] to-[#CFA95F] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition-all duration-300 hover:shadow-gold-glow hover:brightness-105"
+                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E6C96E] via-[#C9A227] to-[#D6B140] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition-all duration-300 hover:shadow-gold-glow hover:brightness-105"
                       >
                         <span>{t.showcase.livePreview}</span>
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -246,7 +246,7 @@ export const ShowcaseSection: React.FC = () => {
               exit={prefersReduced ? undefined : { opacity: 0, y: 16, scale: 0.97 }}
               transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-champagne/30 bg-[#121917] shadow-2xl"
+              className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-champagne/30 bg-[#0E1730] shadow-2xl"
             >
               {/* Modal Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-champagne/20 px-5 py-3.5">
@@ -308,7 +308,7 @@ export const ShowcaseSection: React.FC = () => {
               </div>
 
               {/* Embedded Live Frame or High-Res Preview */}
-              <div className="flex flex-1 items-center justify-center overflow-hidden bg-[#0A100E] p-4">
+              <div className="flex flex-1 items-center justify-center overflow-hidden bg-[#070D1F] p-4">
                 {previewDemo.id === 'nocturne-foil' ? (
                   <div className="flex h-full w-full max-w-[420px] flex-col items-center justify-center gap-4">
                     <div className="relative h-[82%] w-full overflow-hidden rounded-2xl border border-champagne/30 bg-[#0B0C10] shadow-2xl">

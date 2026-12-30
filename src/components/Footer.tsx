@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-[#0B1713] text-alabaster border-t border-champagne/20">
+    <footer className="relative bg-[#070D1F] text-alabaster border-t border-champagne/20">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
           {/* Brand Column */}

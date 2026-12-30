@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --bg-alabaster: #faf8f5;
-    --bg-parchment: #f3efe8;
-    --text-obsidian: #1c1917;
-    --accent-gold: #c5a059;
-    --accent-gold-light: #dfc58d;
-    --bg-emerald-deep: #0e1f1a;
+    --bg-alabaster: #f8f9fc;
+    --bg-parchment: #eef1f7;
+    --text-obsidian: #0f172a;
+    --accent-gold: #c9a227;
+    --accent-gold-light: #e6c96e;
+    --bg-emerald-deep: #0b132b;
   }
 
   html {
     scroll-behavior: auto;
-    background-color: #faf8f5;
-    color: #1c1917;
+    background-color: #f8f9fc;
+    color: #0f172a;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #faf8f5;
-    color: #1c1917;
+    background-color: #f8f9fc;
+    color: #0f172a;
   }
 
   h1,
@@ -50,7 +50,7 @@
 
 /* Subtle fine-paper grain overlay */
 .paper-grain {
-  background-image: radial-gradient(rgba(28, 25, 23, 0.035) 1px, transparent 0);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
@@ -84,7 +84,7 @@
 
 /* Gold gradient text utility */
 .text-gold-foil {
-  background: linear-gradient(135deg, #b58d42 0%, #dfc58d 45%, #c5a059 75%, #9e7b3b 100%);
+  background: linear-gradient(135deg, #b8911e 0%, #e6c96e 45%, #c9a227 75%, #9a7812 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -96,16 +96,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f3efe8;
+  background: #eef1f7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cfc5b4;
+  background: #c2c9d6;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c5a059;
+  background: #c9a227;
 }
 
 /* Respect reduced motion preferences */

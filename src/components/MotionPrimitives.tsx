@@ -236,19 +236,19 @@ export const WaxSealPreloader: React.FC<WaxSealPreloaderProps> = ({ onComplete }
         >
           {/* Left & Right Envelope Stationery Panels */}
           <motion.div
-            className="absolute inset-y-0 left-0 w-1/2 bg-[#F5F1E9] border-r border-champagne/25"
+            className="absolute inset-y-0 left-0 w-1/2 bg-[#F1F4FA] border-r border-champagne/25"
             initial={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
           />
           <motion.div
-            className="absolute inset-y-0 right-0 w-1/2 bg-[#F5F1E9] border-l border-champagne/25"
+            className="absolute inset-y-0 right-0 w-1/2 bg-[#F1F4FA] border-l border-champagne/25"
             initial={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
           />
 
-          {/* Embossed Champagne Gold Wax Seal */}
+          {/* Embossed Burnished Gold Wax Seal */}
           <motion.div
             className="relative z-10 flex flex-col items-center gap-4"
             initial={{ scale: 0.88, opacity: 0 }}
@@ -256,7 +256,7 @@ export const WaxSealPreloader: React.FC<WaxSealPreloaderProps> = ({ onComplete }
             exit={{ scale: 1.15, opacity: 0 }}
             transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
           >
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#D7B977] via-[#C5A059] to-[#987436] shadow-gold-glow">
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#E6C96E] via-[#C9A227] to-[#8F6E10] shadow-gold-glow">
               <div className="absolute inset-1.5 rounded-full border border-[#FAF8F5]/45" />
               <div className="absolute inset-3 rounded-full border border-dashed border-[#FAF8F5]/30" />
               <span className="font-serif text-2xl tracking-[0.18em] text-[#FAF8F5] pl-[0.18em]">
