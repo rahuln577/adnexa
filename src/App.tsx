@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
+import { LanguageProvider } from './context/LanguageContext';
 import { WaxSealPreloader } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -35,19 +36,21 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <WaxSealPreloader />
-      <div className="min-h-screen bg-alabaster text-obsidian">
-        <Navbar />
-        <main>
-          <Hero />
-          <ShowcaseSection />
-          <ServicesSection />
-          <ContactSection />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <WaxSealPreloader />
+        <div className="min-h-screen bg-alabaster text-obsidian">
+          <Navbar />
+          <main>
+            <Hero />
+            <ShowcaseSection />
+            <ServicesSection />
+            <ContactSection />
+          </main>
+          <Footer />
+        </div>
+      </MotionConfig>
+    </LanguageProvider>
   );
 };
 

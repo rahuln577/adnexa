@@ -30,7 +30,21 @@
   h3,
   h4,
   .font-display {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Cormorant Garamond', 'Noto Sans Kannada', Georgia, serif;
+  }
+
+  html[lang='kn'],
+  html[lang='kn'] body {
+    font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[lang='kn'] h1,
+  html[lang='kn'] h2,
+  html[lang='kn'] h3,
+  html[lang='kn'] h4 {
+    font-family: 'Noto Sans Kannada', 'Cormorant Garamond', serif;
+    line-height: 1.28;
+    letter-spacing: 0 !important;
   }
 }
 

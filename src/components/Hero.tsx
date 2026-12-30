@@ -1,9 +1,11 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { EDITORIAL_EASE, MagneticButton, SplitTextReveal } from './MotionPrimitives';
 
 export const Hero: React.FC = () => {
+  const { lang, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
@@ -103,44 +105,55 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.7, delay: 0.1, ease: EDITORIAL_EASE }}
           className="mb-8 inline-flex items-center gap-3 rounded-full border border-champagne/35 bg-parchment/80 px-4 py-1.5 backdrop-blur-sm"
         >
-          <Sparkles className="h-3.5 w-3.5 text-champagne-dark" />
-          <span className="text-[11px] uppercase tracking-[0.24em] text-charcoal">
-            Digital Invitations &amp; Personal Portfolio Websites
+          <Sparkles className="h-3.5 w-3.5 text-champagne-dark shrink-0" />
+          <span className="text-[11px] uppercase tracking-[0.18em] text-charcoal">
+            {t.hero.badge}
           </span>
         </motion.div>
 
-        <h1 className="font-serif text-[2.85rem] leading-[1.06] font-normal tracking-[-0.015em] text-obsidian sm:text-6xl lg:text-[4.85rem]">
+        <h1
+          className={`font-serif font-normal tracking-[-0.015em] text-obsidian ${
+            lang === 'kn'
+              ? 'text-3xl leading-[1.3] sm:text-5xl lg:text-[3.5rem]'
+              : 'text-[2.85rem] leading-[1.06] sm:text-6xl lg:text-[4.85rem]'
+          }`}
+        >
           <SplitTextReveal
-            text="Beautiful Digital Invites & Personal Websites, Made for You"
-            delay={0.22}
-            highlightWords={['invites', 'websites']}
+            key={lang}
+            text={t.hero.headline}
+            delay={0.18}
+            highlightWords={t.hero.highlightWords}
+            highlightClassName={
+              lang === 'kn'
+                ? 'font-semibold text-champagne-dark'
+                : 'italic font-normal text-champagne-dark'
+            }
           />
         </h1>
 
         <motion.p
           initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.65, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.8, delay: 0.55, ease: EDITORIAL_EASE }}
           className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
         >
-          We design custom wedding and birthday website invitations, plus personal portfolio
-          websites with QR visiting cards for doctors, advocates, engineers, and all professionals.
+          {t.hero.subheadline}
         </motion.p>
 
         {/* Dual CTAs */}
         <motion.div
           initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.8, delay: 0.7, ease: EDITORIAL_EASE }}
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <MagneticButton
             as="a"
             href="#showcase"
             onClick={(e) => scrollTo(e, '#showcase')}
-            className="group inline-flex items-center gap-3 rounded-full bg-obsidian px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-alabaster shadow-editorial transition-all duration-300 hover:bg-champagne hover:text-obsidian hover:shadow-gold-glow"
+            className="group inline-flex items-center gap-3 rounded-full bg-obsidian px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-alabaster shadow-editorial transition-all duration-300 hover:bg-champagne hover:text-obsidian hover:shadow-gold-glow"
           >
-            <span>View Live Demos</span>
+            <span>{t.hero.primaryCta}</span>
             <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
           </MagneticButton>
 
@@ -148,9 +161,9 @@ export const Hero: React.FC = () => {
             as="a"
             href="#contact"
             onClick={(e) => scrollTo(e, '#contact')}
-            className="inline-flex items-center gap-2 rounded-full border border-obsidian/20 bg-alabaster/70 px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-obsidian backdrop-blur-sm transition-all duration-300 hover:border-champagne hover:bg-parchment"
+            className="inline-flex items-center gap-2 rounded-full border border-obsidian/20 bg-alabaster/70 px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-obsidian backdrop-blur-sm transition-all duration-300 hover:border-champagne hover:bg-parchment"
           >
-            <span>Contact Us</span>
+            <span>{t.hero.secondaryCta}</span>
           </MagneticButton>
         </motion.div>
 
@@ -158,20 +171,20 @@ export const Hero: React.FC = () => {
         <motion.div
           initial={prefersReduced ? undefined : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 1.0, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.9, delay: 0.9, ease: EDITORIAL_EASE }}
           className="mx-auto mt-14 flex max-w-2xl flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-obsidian/10 pt-8 text-xs text-muted"
         >
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
-            <span className="uppercase tracking-[0.16em]">100% Custom Made</span>
+            <span className="uppercase tracking-[0.14em]">{t.hero.trust1}</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
-            <span className="uppercase tracking-[0.16em]">Works Great on Mobile</span>
+            <span className="uppercase tracking-[0.14em]">{t.hero.trust2}</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
-            <span className="uppercase tracking-[0.16em]">WhatsApp &amp; QR Ready</span>
+            <span className="uppercase tracking-[0.14em]">{t.hero.trust3}</span>
           </div>
         </motion.div>
       </div>

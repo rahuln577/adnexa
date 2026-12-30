@@ -2,18 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
 import { EDITORIAL_EASE, MagneticButton } from './MotionPrimitives';
 
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Showcase', href: '#showcase' },
-  { label: 'Services', href: '#services' },
-  { label: 'Contact', href: '#contact' },
-];
-
 export const Navbar: React.FC = () => {
+  const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navLinks = [
+    { label: t.nav.home, href: '#home' },
+    { label: t.nav.showcase, href: '#showcase' },
+    { label: t.nav.services, href: '#services' },
+    { label: t.nav.contact, href: '#contact' },
+  ];
 
   useEffect(() => {
     const onScroll = () => {
@@ -41,12 +43,12 @@ export const Navbar: React.FC = () => {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 sm:px-6 lg:px-10">
         {/* Brand Monogram & Wordmark */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
-          className="group flex items-center gap-3 focus:outline-none"
+          className="group flex items-center gap-3 focus:outline-none shrink-0"
         >
           <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-champagne/60 bg-alabaster text-xs font-serif tracking-[0.14em] text-obsidian transition-colors duration-300 group-hover:border-champagne group-hover:bg-champagne/10">
             <span className="pl-[0.14em]">{siteConfig.studioMonogram}</span>
@@ -55,36 +57,68 @@ export const Navbar: React.FC = () => {
             <span className="font-serif text-xl font-medium tracking-[0.06em] text-obsidian leading-none">
               {siteConfig.studioName}
             </span>
-            <span className="mt-0.5 text-[9px] uppercase tracking-[0.26em] text-muted hidden sm:block">
-              Invites &amp; Portfolio Websites
+            <span className="mt-0.5 text-[9px] uppercase tracking-[0.22em] text-muted hidden lg:block">
+              {t.nav.subtitle}
             </span>
           </div>
         </a>
 
         {/* Desktop Links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-6 lg:gap-9">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-5 lg:gap-8">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="relative whitespace-nowrap text-xs uppercase tracking-[0.18em] lg:tracking-[0.2em] text-charcoal/85 transition-colors duration-300 hover:text-obsidian py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full"
+              className="relative whitespace-nowrap text-xs uppercase tracking-[0.14em] lg:tracking-[0.18em] text-charcoal/85 transition-colors duration-300 hover:text-obsidian py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Primary CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Language Toggle + Primary CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          {/* Sleek EN / ಕನ್ನಡ Language Switcher */}
+          <div
+            role="group"
+            aria-label="Language selection"
+            className="inline-flex items-center rounded-full border border-obsidian/15 bg-parchment/90 p-0.5 backdrop-blur-sm"
+          >
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-medium tracking-wide transition-all duration-200 ${
+                lang === 'en'
+                  ? 'bg-obsidian text-alabaster shadow-sm'
+                  : 'text-charcoal/75 hover:text-obsidian'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('kn')}
+              aria-pressed={lang === 'kn'}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-200 ${
+                lang === 'kn'
+                  ? 'bg-obsidian text-alabaster shadow-sm'
+                  : 'text-charcoal/75 hover:text-obsidian'
+              }`}
+            >
+              ಕನ್ನಡ
+            </button>
+          </div>
+
           <div className="hidden md:block">
             <MagneticButton
               as="a"
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-obsidian bg-obsidian px-4 lg:px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] lg:tracking-[0.18em] text-alabaster transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-obsidian"
+              className="inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-obsidian bg-obsidian px-4 lg:px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-alabaster transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-obsidian"
             >
-              <span>Book Now</span>
+              <span>{t.nav.bookNow}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </MagneticButton>
           </div>
@@ -125,9 +159,9 @@ export const Navbar: React.FC = () => {
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, '#contact')}
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-obsidian px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-alabaster"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-obsidian px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-alabaster"
               >
-                <span>Book Now</span>
+                <span>{t.nav.bookNow}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>

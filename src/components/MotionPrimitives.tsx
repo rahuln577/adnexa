@@ -62,12 +62,20 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
   const prefersReduced = useReducedMotion();
   const words = text.split(' ');
 
+  const matchesHighlight = (word: string) => {
+    const lower = word.toLowerCase();
+    const asciiClean = lower.replace(/[^a-z]/g, '');
+    return highlightWords.some((hw) => {
+      const target = hw.toLowerCase();
+      return lower === target || (asciiClean.length > 0 && asciiClean === target);
+    });
+  };
+
   if (prefersReduced) {
     return (
       <span className={className}>
         {words.map((word, idx) => {
-          const clean = word.replace(/[^a-zA-Z]/g, '').toLowerCase();
-          const isHighlight = highlightWords.includes(clean);
+          const isHighlight = matchesHighlight(word);
           return (
             <React.Fragment key={`${word}-${idx}`}>
               <span className={isHighlight ? highlightClassName : undefined}>{word}</span>
@@ -82,8 +90,7 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
   return (
     <span className={className} aria-label={text}>
       {words.map((word, idx) => {
-        const clean = word.replace(/[^a-zA-Z]/g, '').toLowerCase();
-        const isHighlight = highlightWords.includes(clean);
+        const isHighlight = matchesHighlight(word);
 
         return (
           <span

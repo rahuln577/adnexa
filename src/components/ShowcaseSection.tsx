@@ -2,30 +2,32 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Eye, Monitor, Smartphone, X } from 'lucide-react';
 import { DemoItem, demoInvitations } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
 import { DemoPreviewArt } from './DemoPreviewArt';
 import { EDITORIAL_EASE, Reveal } from './MotionPrimitives';
 
 type FilterTab = 'all' | 'wedding' | 'birthday';
 
-const filterTabs: { id: FilterTab; label: string; count: number }[] = [
-  { id: 'all', label: 'All', count: demoInvitations.length },
-  {
-    id: 'wedding',
-    label: 'Weddings',
-    count: demoInvitations.filter((d) => d.category === 'wedding').length,
-  },
-  {
-    id: 'birthday',
-    label: 'Birthdays',
-    count: demoInvitations.filter((d) => d.category === 'birthday').length,
-  },
-];
-
 export const ShowcaseSection: React.FC = () => {
+  const { lang, t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
   const [previewDemo, setPreviewDemo] = useState<DemoItem | null>(null);
   const [previewDevice, setPreviewDevice] = useState<'mobile' | 'desktop'>('mobile');
   const prefersReduced = useReducedMotion();
+
+  const filterTabs: { id: FilterTab; label: string; count: number }[] = [
+    { id: 'all', label: t.showcase.tabAll, count: demoInvitations.length },
+    {
+      id: 'wedding',
+      label: t.showcase.tabWeddings,
+      count: demoInvitations.filter((d) => d.category === 'wedding').length,
+    },
+    {
+      id: 'birthday',
+      label: t.showcase.tabBirthdays,
+      count: demoInvitations.filter((d) => d.category === 'birthday').length,
+    },
+  ];
 
   const filteredDemos =
     activeFilter === 'all'
@@ -65,15 +67,17 @@ export const ShowcaseSection: React.FC = () => {
         {/* Section Header + Filter Tabs */}
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <Reveal className="max-w-2xl">
-            <span className="inline-block text-[11px] uppercase tracking-[0.28em] text-champagne-light">
-              Our Work
+            <span className="inline-block text-[11px] uppercase tracking-[0.24em] text-champagne-light">
+              {t.showcase.eyebrow}
             </span>
             <h2 className="mt-4 font-serif text-4xl font-normal leading-[1.1] text-alabaster sm:text-5xl lg:text-[3.5rem]">
-              Live Demo <span className="italic text-champagne-light">Showcase</span>
+              {t.showcase.titlePrefix}{' '}
+              <span className={`${lang === 'kn' ? 'font-semibold' : 'italic'} text-champagne-light`}>
+                {t.showcase.titleAccent}
+              </span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-alabaster/70 sm:text-base">
-              See our real digital invitations in action. Tap Live Preview on any card below to try
-              it yourself—and reach out for a custom invite or personal portfolio website.
+              {t.showcase.subtitle}
             </p>
           </Reveal>
 
@@ -93,7 +97,7 @@ export const ShowcaseSection: React.FC = () => {
                     type="button"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(tab.id)}
-                    className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.18em] ${
+                    className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.16em] ${
                       isActive ? 'text-obsidian' : 'text-alabaster/75 hover:text-alabaster'
                     }`}
                   >
@@ -131,83 +135,93 @@ export const ShowcaseSection: React.FC = () => {
           className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {filteredDemos.map((demo, index) => (
-              <motion.article
-                key={demo.id}
-                layout={!prefersReduced}
-                initial={prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.95 }}
-                transition={{
-                  duration: 0.55,
-                  delay: index * 0.06,
-                  ease: EDITORIAL_EASE,
-                }}
-                className="foil-sheen-card group relative flex flex-col overflow-hidden rounded-2xl border border-champagne/20 bg-emerald-rich/65 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-champagne/55 hover:shadow-[0_28px_70px_-16px_rgba(0,0,0,0.55)]"
-              >
-                {/* Visual Preview Frame */}
-                <div className="relative h-80 w-full overflow-hidden border-b border-champagne/15">
-                  <DemoPreviewArt demo={demo} />
+            {filteredDemos.map((demo, index) => {
+              const copy = t.showcase.demos[demo.id] ?? {
+                title: demo.title,
+                categoryLabel: demo.categoryLabel,
+                tagline: demo.tagline,
+                description: demo.description,
+                highlights: demo.highlights,
+              };
 
-                  {/* Category Badge */}
-                  <span className="absolute left-4 top-4 z-10 rounded-full border border-champagne/35 bg-obsidian/75 px-3.5 py-1 text-[10px] uppercase tracking-[0.2em] text-champagne-light backdrop-blur-md">
-                    {demo.categoryLabel}
-                  </span>
+              return (
+                <motion.article
+                  key={demo.id}
+                  layout={!prefersReduced}
+                  initial={prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={prefersReduced ? undefined : { opacity: 0, scale: 0.95 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.06,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  className="foil-sheen-card group relative flex flex-col overflow-hidden rounded-2xl border border-champagne/20 bg-emerald-rich/65 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-champagne/55 hover:shadow-[0_28px_70px_-16px_rgba(0,0,0,0.55)]"
+                >
+                  {/* Visual Preview Frame */}
+                  <div className="relative h-80 w-full overflow-hidden border-b border-champagne/15">
+                    <DemoPreviewArt demo={demo} />
 
-                  {/* Subtle Quick Peek Trigger */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPreviewDevice(demo.deviceStyle === 'editorial' ? 'desktop' : 'mobile');
-                      setPreviewDemo(demo);
-                    }}
-                    aria-label={`Quick peek ${demo.title}`}
-                    title="Quick Interactive Peek"
-                    className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster/85 backdrop-blur-md transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-obsidian"
-                  >
-                    <Eye className="h-4 w-4" />
-                  </button>
-                </div>
+                    {/* Category Badge */}
+                    <span className="absolute left-4 top-4 z-10 rounded-full border border-champagne/35 bg-obsidian/75 px-3.5 py-1 text-[10px] uppercase tracking-[0.16em] text-champagne-light backdrop-blur-md">
+                      {copy.categoryLabel}
+                    </span>
 
-                {/* Card Content */}
-                <div className="flex flex-1 flex-col p-7">
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-champagne-light/85">
-                    {demo.tagline}
-                  </p>
-                  <h3 className="mt-2 font-serif text-3xl font-normal text-alabaster transition-colors duration-300 group-hover:text-champagne-light">
-                    {demo.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-alabaster/70 flex-1">
-                    {demo.description}
-                  </p>
-
-                  {/* Feature Tags */}
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {demo.highlights.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-alabaster/12 bg-alabaster/[0.04] px-2.5 py-1 text-[10px] tracking-[0.06em] text-alabaster/70"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Prominent Live Preview CTA */}
-                  <div className="mt-7 flex items-center gap-3 border-t border-champagne/15 pt-5">
-                    <a
-                      href={demo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC58D] via-[#C5A059] to-[#CFA95F] px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-obsidian transition-all duration-300 hover:shadow-gold-glow hover:brightness-105"
+                    {/* Subtle Quick Peek Trigger */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPreviewDevice(demo.deviceStyle === 'editorial' ? 'desktop' : 'mobile');
+                        setPreviewDemo(demo);
+                      }}
+                      aria-label={`${t.showcase.quickPeekTitle} ${copy.title}`}
+                      title={t.showcase.quickPeekTitle}
+                      className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster/85 backdrop-blur-md transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-obsidian"
                     >
-                      <span>Live Preview</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
+                      <Eye className="h-4 w-4" />
+                    </button>
                   </div>
-                </div>
-              </motion.article>
-            ))}
+
+                  {/* Card Content */}
+                  <div className="flex flex-1 flex-col p-7">
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-champagne-light/85">
+                      {copy.tagline}
+                    </p>
+                    <h3 className="mt-2 font-serif text-3xl font-normal text-alabaster transition-colors duration-300 group-hover:text-champagne-light">
+                      {copy.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-alabaster/70 flex-1">
+                      {copy.description}
+                    </p>
+
+                    {/* Feature Tags */}
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {copy.highlights.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-alabaster/12 bg-alabaster/[0.04] px-2.5 py-1 text-[10px] tracking-[0.04em] text-alabaster/75"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Prominent Live Preview CTA */}
+                    <div className="mt-7 flex items-center gap-3 border-t border-champagne/15 pt-5">
+                      <a
+                        href={demo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC58D] via-[#C5A059] to-[#CFA95F] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition-all duration-300 hover:shadow-gold-glow hover:brightness-105"
+                      >
+                        <span>{t.showcase.livePreview}</span>
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </div>
@@ -237,8 +251,8 @@ export const ShowcaseSection: React.FC = () => {
               {/* Modal Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-champagne/20 px-5 py-3.5">
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.24em] text-champagne-light">
-                    {previewDemo.categoryLabel}
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-champagne-light">
+                    {t.showcase.demos[previewDemo.id]?.categoryLabel ?? previewDemo.categoryLabel}
                   </span>
                   <h3 className="font-serif text-xl text-alabaster">{previewDemo.title}</h3>
                 </div>
@@ -249,26 +263,26 @@ export const ShowcaseSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setPreviewDevice('mobile')}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.12em] transition-colors ${
                         previewDevice === 'mobile'
                           ? 'bg-champagne text-obsidian font-medium'
                           : 'text-alabaster/70 hover:text-alabaster'
                       }`}
                     >
                       <Smartphone className="h-3.5 w-3.5" />
-                      Mobile
+                      {t.showcase.mobile}
                     </button>
                     <button
                       type="button"
                       onClick={() => setPreviewDevice('desktop')}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.12em] transition-colors ${
                         previewDevice === 'desktop'
                           ? 'bg-champagne text-obsidian font-medium'
                           : 'text-alabaster/70 hover:text-alabaster'
                       }`}
                     >
                       <Monitor className="h-3.5 w-3.5" />
-                      Desktop
+                      {t.showcase.desktop}
                     </button>
                   </div>
 
@@ -276,9 +290,9 @@ export const ShowcaseSection: React.FC = () => {
                     href={previewDemo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-champagne px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian hover:bg-champagne-light"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-champagne px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-obsidian hover:bg-champagne-light"
                   >
-                    <span>Open New Tab</span>
+                    <span>{t.showcase.openNewTab}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
 
@@ -305,7 +319,7 @@ export const ShowcaseSection: React.FC = () => {
                       />
                     </div>
                     <p className="text-center text-xs text-alabaster/70">
-                      Tap Open New Tab above to view the full invitation with animations and music.
+                      {t.showcase.nocturneNote}
                     </p>
                   </div>
                 ) : (
